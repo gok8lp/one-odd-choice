@@ -1,0 +1,14 @@
+{
+  "name": "one-odd-choice",
+  "description": "Makes your agent commit to one deliberate creative decision before it draws the usual thing.",
+  "owner": {
+    "name": "Gökalp Göksu"
+  },
+  "plugins": [
+    {
+      "name": "one-odd-choice",
+      "source": "./",
+      "description": "Makes your agent commit to one deliberate creative decision before it draws the usual thing."
+    }
+  ]
+}

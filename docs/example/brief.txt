@@ -1,0 +1,1 @@
+Make a single-file web page (index.html, no external files, no images) for Pedal Yard, a bicycle repair shop in a small town. Facts: open Tue-Sat 9-18, closed Sun-Mon. Puncture repair 8 EUR while you wait. Full service 45 EUR, ready the next day. No appointments. Station Road 4, behind the bakery. Phone 555-0142. Save it as index.html in the current folder.

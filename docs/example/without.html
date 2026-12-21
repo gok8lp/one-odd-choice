@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedal Yard – Bicycle Repair</title>
+<meta name="description" content="Pedal Yard bicycle repair shop, Station Road 4, behind the bakery. Open Tue–Sat 9–18. Phone 555-0142.">
+<style>
+  :root{
+    --bg:#f6f1e7; --ink:#1f2a24; --muted:#5b665f; --accent:#2f6b4f; --accent-ink:#fff;
+    --card:#fffdf8; --line:#ded6c4;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#161b18; --ink:#ece8dd; --muted:#a2aba5; --accent:#6fbf94; --accent-ink:#10231a; --card:#1e2521; --line:#333d37;}
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:0 16px}
+  header{padding:56px 0 32px}
+  h1{font-size:clamp(2.4rem,8vw,3.6rem);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em}
+  .tag{font-size:1.2rem;color:var(--muted);margin:0 0 24px}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600}
+  .btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  h2{font-size:1.3rem;margin:0 0 12px}
+  section{padding:20px 0}
+  .prices{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .price{font-size:2rem;font-weight:700;color:var(--accent);margin:4px 0}
+  .card p{margin:0;color:var(--muted)}
+  table{border-collapse:collapse;width:100%;max-width:360px}
+  td{padding:6px 0;border-bottom:1px solid var(--line)}
+  td:last-child{text-align:right}
+  .closed{color:var(--muted)}
+  footer{padding:24px 0 48px;color:var(--muted);font-size:.95rem}
+  @media (max-width:520px){.prices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Pedal Yard</h1>
+    <p class="tag">Bicycle repairs in town. Just walk in, no appointment needed.</p>
+    <a class="btn" href="tel:5550142">Call 555-0142</a>
+  </header>
+
+  <main>
+    <section aria-labelledby="prices">
+      <h2 id="prices">Repairs &amp; prices</h2>
+      <div class="prices">
+        <div class="card">
+          <strong>Puncture repair</strong>
+          <div class="price">8 EUR</div>
+          <p>Done while you wait.</p>
+        </div>
+        <div class="card">
+          <strong>Full service</strong>
+          <div class="price">45 EUR</div>
+          <p>Ready the next day.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="hours">
+      <h2 id="hours">Opening hours</h2>
+      <table>
+        <tr><td>Tuesday – Saturday</td><td>9:00 – 18:00</td></tr>
+        <tr class="closed"><td>Sunday – Monday</td><td>Closed</td></tr>
+      </table>
+      <p>We don't take appointments. Come by during opening hours.</p>
+    </section>
+
+    <section aria-labelledby="find">
+      <h2 id="find">Find us</h2>
+      <address style="font-style:normal">
+        Station Road 4, behind the bakery<br>
+        Phone: <a href="tel:5550142" style="color:var(--accent)">555-0142</a>
+      </address>
+    </section>
+  </main>
+
+  <footer>&copy; Pedal Yard</footer>
+</div>
+</body>
+</html>

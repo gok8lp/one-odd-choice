@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pedal Yard – bicycle repair</title>
+<meta name="description" content="Puncture repair 8 EUR while you wait. Full service 45 EUR. Station Road 4, behind the bakery. Tue–Sat 9–18.">
+<style>
+  :root {
+    --paper: #F2EBDD;
+    --ink: #1B1B1B;
+    --patch: #D8431E;
+    --mono: ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, "Courier New", monospace;
+  }
+  * { box-sizing: border-box; border-radius: 0; }
+  html { background: var(--paper); color: var(--ink); }
+  body {
+    margin: 0;
+    font: 16px/1.5 var(--mono);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  main { max-width: 34rem; margin: 0 auto; padding: 16px; }
+  .brand {
+    font-size: 16px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin: 0;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .hero { margin: 0; padding: 8px 0 16px; border-bottom: 2px solid var(--ink); }
+  .num {
+    display: block;
+    font-size: clamp(9rem, 56vw, 19rem);
+    line-height: .85;
+    font-weight: 700;
+    color: var(--patch);
+    letter-spacing: -.04em;
+  }
+  .num small { font-size: .22em; letter-spacing: 0; margin-left: .15em; }
+  .hero p { margin: 0; font-size: 24px; line-height: 1.25; font-weight: 700; }
+  #status {
+    margin: 0;
+    padding: 16px 0;
+    border-bottom: 2px solid var(--ink);
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  #status b { background: var(--ink); color: var(--paper); padding: 0 .35em; }
+  section { padding: 16px 0; border-bottom: 2px solid var(--ink); }
+  h2 { margin: 0 0 4px; font-size: 16px; letter-spacing: .12em; text-transform: uppercase; font-weight: 400; }
+  .big { font-size: 24px; line-height: 1.25; font-weight: 700; margin: 0; }
+  p { margin: 0; }
+  table { border-collapse: collapse; width: 100%; margin-top: 4px; }
+  td { padding: 4px 0; border-top: 1px solid var(--ink); }
+  td:last-child { text-align: right; }
+  tr.today td { font-weight: 700; }
+  tr.today td:first-child::before { content: "> "; color: var(--patch); }
+  a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  a:focus-visible { outline: 3px solid var(--patch); outline-offset: 2px; }
+  .tel { font-size: 24px; font-weight: 700; }
+  .noappt { border: 2px solid var(--ink); padding: 8px 12px; margin-top: 16px; text-transform: uppercase; letter-spacing: .08em; }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="brand">Pedal Yard · bicycle repair</h1>
+
+  <div class="hero">
+    <span class="num" aria-hidden="true">8<small>EUR</small></span>
+    <p>Puncture repair 8 EUR.<br>Done while you wait.</p>
+  </div>
+
+  <p id="status">Tue–Sat, 9:00–18:00.</p>
+
+  <section>
+    <h2>Full service</h2>
+    <p class="big">45 EUR. Ready the next day.</p>
+    <p class="noappt">No appointments. Walk in.</p>
+  </section>
+
+  <section>
+    <h2>Hours</h2>
+    <table id="hours">
+      <tr data-d="2"><td>Tue</td><td>9–18</td></tr>
+      <tr data-d="3"><td>Wed</td><td>9–18</td></tr>
+      <tr data-d="4"><td>Thu</td><td>9–18</td></tr>
+      <tr data-d="5"><td>Fri</td><td>9–18</td></tr>
+      <tr data-d="6"><td>Sat</td><td>9–18</td></tr>
+      <tr data-d="0" class="closed"><td>Sun</td><td>closed</td></tr>
+      <tr data-d="1" class="closed"><td>Mon</td><td>closed</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>Find us</h2>
+    <p class="big">Station Road 4</p>
+    <p>Behind the bakery.</p>
+  </section>
+
+  <section style="border-bottom:0">
+    <h2>Call</h2>
+    <a class="tel" href="tel:5550142">555-0142</a>
+  </section>
+</main>
+
+<script>
+(function () {
+  var OPEN = 9, CLOSE = 18, OPEN_DAYS = [2, 3, 4, 5, 6];
+  var names = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  var now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  var el = document.getElementById("status");
+
+  var row = document.querySelector('#hours tr[data-d="' + d + '"]');
+  if (row) row.classList.add("today");
+
+  var isOpenDay = OPEN_DAYS.indexOf(d) !== -1;
+  if (isOpenDay && h >= OPEN && h < CLOSE) {
+    el.innerHTML = "<b>Open now.</b> Until 18:00.";
+    return;
+  }
+  if (isOpenDay && h < OPEN) {
+    el.innerHTML = "<b>Closed now.</b> Opens today at 9:00.";
+    return;
+  }
+  for (var i = 1; i <= 7; i++) {
+    var n = (d + i) % 7;
+    if (OPEN_DAYS.indexOf(n) !== -1) {
+      el.innerHTML = "<b>Closed now.</b> Opens " + (i === 1 ? "tomorrow" : names[n]) + " at 9:00.";
+      return;
+    }
+  }
+})();
+</script>
+</body>
+</html>
